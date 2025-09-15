@@ -1,0 +1,94 @@
+<header class="sticky top-0 z-50 bg-white/80 dark:bg-gray-800/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-700">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+            <!-- Logo & Brand -->
+            <div class="flex items-center space-x-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-x-ray text-white text-sm"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900 dark:text-white">Mammo</h1>
+                    </div>
+                </div>
+                
+                <!-- Navigation -->
+                <nav class="hidden md:flex space-x-1 ml-8">
+                    <button onclick="showSection('upload')" class="nav-btn px-3 py-2 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">Analysis</button>
+                    <button onclick="showSection('history')" class="nav-btn px-3 py-2 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">History</button>
+                    <button onclick="showSection('dashboard')" class="nav-btn px-3 py-2 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">Dashboard</button>
+                    <button onclick="showSection('reports')" class="nav-btn px-3 py-2 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">Reports</button>
+                    <button onclick="showSection('settings')" class="nav-btn px-3 py-2 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">Settings</button>
+                </nav>
+            </div>
+            
+            <!-- Right Side Controls -->
+            <div class="flex items-center space-x-3">
+                <!-- Search -->
+                <div class="relative hidden sm:block">
+                    <input type="text" placeholder="Search..." class="w-64 px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500">
+                    <i class="fas fa-search absolute right-3 top-2.5 text-gray-400"></i>
+                </div>
+                
+                <!-- Theme Toggle -->
+                <button onclick="toggleTheme()" class="p-2 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 transition-colors">
+                    <i id="themeIcon" class="fas fa-moon text-lg"></i>
+                </button>
+                
+                <!-- Language -->
+                <div class="relative">
+                    <button onclick="toggleLanguageMenu()" class="p-2 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 transition-colors">
+                        <i class="fas fa-globe text-lg"></i>
+                    </button>
+                    <div id="languageMenu" class="hidden absolute right-0 mt-2 w-32 bg-white dark:bg-gray-700 rounded-md shadow-lg border border-gray-200 dark:border-gray-600 z-20">
+                        <button onclick="changeLanguage('en')" class="block w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600">English</button>
+                        <button onclick="changeLanguage('es')" class="block w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600">Español</button>
+                        <button onclick="changeLanguage('fr')" class="block w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600">Français</button>
+                    </div>
+                </div>
+                
+                <!-- Notifications -->
+                <div class="relative">
+                    <button onclick="toggleNotifications()" class="p-2 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 transition-colors">
+                        <i class="fas fa-bell text-lg"></i>
+                        <span id="notificationBadge" class="hidden absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </button>
+                    <div id="notificationsMenu" class="hidden absolute right-0 mt-2 w-80 bg-white dark:bg-gray-700 rounded-md shadow-lg border border-gray-200 dark:border-gray-600 z-20">
+                        <div class="p-4 border-b border-gray-200 dark:border-gray-600">
+                            <h3 class="text-sm font-medium text-gray-900 dark:text-white">Notifications</h3>
+                        </div>
+                        <div id="notificationsList" class="max-h-64 overflow-y-auto">
+                            <div class="p-4 text-sm text-gray-500 dark:text-gray-400 text-center">No notifications</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Connection Status -->
+                <div id="connectionStatus" class="flex items-center space-x-2">
+                    <div class="w-2 h-2 bg-gray-400 rounded-full"></div>
+                    <span class="text-xs text-gray-500 dark:text-gray-400">Connecting...</span>
+                </div>
+                
+                <!-- User Menu -->
+                <div id="userMenuContainer" class="hidden relative">
+                    <button onclick="toggleUserMenu()" class="flex items-center space-x-2 p-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-md transition-colors">
+                        <i class="fas fa-user-circle text-lg"></i>
+                        <span id="usernameDisplay" class="text-sm font-medium hidden sm:block">User</span>
+                    </button>
+                    <div id="userMenu" class="hidden absolute right-0 mt-2 w-48 bg-white dark:bg-gray-700 rounded-md shadow-lg border border-gray-200 dark:border-gray-600 z-20">
+                        <button class="block w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600">Profile</button>
+                        <button class="block w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600">Settings</button>
+                        <button class="block w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600">Shortcuts</button>
+                        <hr class="my-1 border-gray-200 dark:border-gray-600">
+                        <button onclick="logout()" class="block w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600">Logout</button>
+                    </div>
+                </div>
+                
+                <!-- Login Button -->
+                <button id="loginBtn" onclick="showAuthModal('login')" class="bg-primary-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-primary-700 transition-colors">
+                    Sign In
+                </button>
+            </div>
+        </div>
+    </div>
+</header>

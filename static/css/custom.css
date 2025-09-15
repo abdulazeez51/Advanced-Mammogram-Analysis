@@ -1,0 +1,119 @@
+/* ===== Extracted CSS from <style> blocks ===== */
+
+
+        .drag-over {
+            @apply border-primary-400 bg-primary-50 dark:bg-primary-900/20;
+        }
+        
+        .preview-modal {
+            backdrop-filter: blur(10px);
+        }
+        
+        @media print {
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+        }
+
+        .result-with-image {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .result-image-container {
+            position: relative;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        
+        .result-image {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .image-overlay-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 0.5rem;
+            font-size: 0.75rem;
+        }
+        
+        .result-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .result-with-image {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Enhance probability bars */
+        .probability-bar {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .class-name {
+            width: 80px;
+            font-weight: 500;
+        }
+        
+        .bar-container {
+            flex-grow: 1;
+            background-color: #e5e7eb;
+            border-radius: 4px;
+            height: 24px;
+            margin: 0 0.5rem;
+            position: relative;
+        }
+        
+        .bar-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.5s ease-in-out;
+        }
+        
+        .percentage {
+            width: 50px;
+            text-align: right;
+            font-weight: 600;
+        }
+        
+        /* Clinical info boxes */
+        .clinical-info-box {
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .clinical-info-box h5 {
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+    
+
+/* ===== Converted inline styles to classes ===== */
+
+.custom-inline-1 { height: 20%; }
+.custom-inline-2 { height: 60%; animation-delay: 0.1s; }
+.custom-inline-3 { width: 92.9% }
+.custom-inline-4 { width: 91.8% }
+.custom-inline-5 { height: 40%; animation-delay: 0.2s; }
+.custom-inline-6 { height: 30%; animation-delay: 0.4s; }
+.custom-inline-7 { height: 70%; animation-delay: 0.5s; }
+.custom-inline-8 { height: 50%; animation-delay: 0.6s; }
+.custom-inline-9 { height: 80%; animation-delay: 0.3s; }
+.custom-inline-10 { width: 94.2% }
+.custom-inline-11 { width: 93.1% }
